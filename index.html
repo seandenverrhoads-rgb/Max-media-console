@@ -7947,6 +7947,13 @@ function mpRepNotes(i){
 }
 
 async function mpCall(prompt, maxTokens, search){
+  try{ return await mpCallOnce(prompt, maxTokens, search); }
+  catch(e){
+    if (e && e.status === 0){ return await mpCallOnce(prompt, Math.min(Math.round(maxTokens * 1.5), 8000), search); }
+    throw e;
+  }
+}
+async function mpCallOnce(prompt, maxTokens, search){
   const headers = {"Content-Type":"application/json"};
   const code = mpVal('mpTeamCode');
   if (code){ headers["x-team-code"] = code; }
@@ -8123,7 +8130,7 @@ async function mpGenerateEmails(){
     + '{"emails": [{"angle": "", "subject": "", "paragraphs": ["", ""], "why_it_works": "one sentence for the rep, naming the research fact it uses"}],'
     + ' "cold_call": {"opening": "", "question": ""}, "voicemail": "", "follow_up": {"subject": "", "body": ""}}\n'
     + "Exactly three emails. Respond with ONLY the JSON object.";
-  try{ const out = await mpCall(prompt, 2400, false); mpState.emails = out.json; mpRenderEmails(); }
+  try{ const out = await mpCall(prompt, 4000, false); mpState.emails = out.json; mpRenderEmails(); }
   catch(e){ mpBody('mpSecEmails').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
 }
 function mpEmailPlain(e){
@@ -8173,7 +8180,7 @@ async function mpGenerateCopy(){
     + '{"big_idea": {"headline": "", "text": ""}, "taglines": ["", "", "", "", ""], "headlines": ["", "", ""],'
     + ' "radio_copy": [{"title": "", "script": ""}], "social_posts": [{"platform": "", "post": ""}]}\n'
     + "Respond with ONLY the JSON object.";
-  try{ const out = await mpCall(prompt, 2400, false); mpState.copy = out.json; mpRenderCopy(); }
+  try{ const out = await mpCall(prompt, 4000, false); mpState.copy = out.json; mpRenderCopy(); }
   catch(e){ mpBody('mpSecCopy').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
 }
 function mpRenderCopy(){
@@ -8202,7 +8209,7 @@ async function mpGeneratePromos(){
     + "Respond with ONLY a raw JSON object (no markdown fences) in exactly this shape:\n"
     + '{"promotions": [{"name": "", "concept": "two sentences", "why_it_fits": "the research fact it builds on", "how_max_media_could_run_it": "channels and mechanics, no prices", "best_timing": ""}]}\n'
     + "Exactly four promotions. Respond with ONLY the JSON object.";
-  try{ const out = await mpCall(prompt, 2400, false); mpState.promos = out.json; mpRenderPromos(); }
+  try{ const out = await mpCall(prompt, 4000, false); mpState.promos = out.json; mpRenderPromos(); }
   catch(e){ mpBody('mpSecPromos').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
 }
 function mpRenderPromos(){
