@@ -25,7 +25,7 @@
 // they always have, so the Broadcast, Digital and Proposal sections are
 // unaffected.
 
-const DEFAULT_MODEL = "claude-sonnet-4-5-20250929";
+const DEFAULT_MODEL = "claude-sonnet-5-5";
 
 const MAX_TOKENS_CAP = 8000;     // never let a request ask for more than this
 const MAX_SEARCHES_CAP = 8;      // upper limit on searches per request
