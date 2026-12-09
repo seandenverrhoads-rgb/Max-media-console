@@ -177,6 +177,49 @@
   .prop-pill{ display:inline-block; background:var(--navy); color:#fff; font-size:11px; font-weight:600; padding:3px 10px; border-radius:12px; margin:0 6px 6px 0; }
   .suggestion-box{ background:#EFEAE0; border-radius:8px; padding:14px 16px; margin-top:12px; font-size:13.5px; }
   footer{ text-align:center; color:var(--text-muted); font-size:12px; padding:20px 0 0; }
+
+  /* ===== Meeting Prep tab (pre-meeting sweep) ===== */
+  .mp-sec{ margin-bottom:28px; }
+  .mp-sec:last-child{ margin-bottom:0; }
+  .mp-sec-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--gold); }
+  .mp-sec-head h3{ font-family:'Oswald', sans-serif; font-size:15px; text-transform:uppercase; letter-spacing:0.6px; color:var(--navy); margin:0; }
+  .mp-sub{ font-family:'Oswald', sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--gold-dark); margin:14px 0 6px; }
+  .mp-card{ background:#FBFAF6; border:1px solid var(--border); border-left:4px solid var(--teal); border-radius:6px; padding:12px 14px; margin-bottom:10px; }
+  .mp-card.gold{ border-left-color:var(--gold); }
+  .mp-card .mp-card-title{ font-weight:700; color:var(--navy); margin-bottom:3px; }
+  .mp-card .mp-meta{ font-size:12.5px; color:var(--text-muted); margin-top:4px; }
+  .mp-email-subject{ font-weight:700; color:var(--navy); margin-bottom:8px; }
+  .mp-email-body p{ margin:0 0 8px; }
+  .mp-email-sign{ color:var(--text-muted); font-size:13.5px; }
+  .mp-quote{ font-style:italic; }
+  .mp-src{ font-size:11.5px; font-weight:600; margin-left:6px; white-space:nowrap; }
+  .mp-src a{ color:var(--teal); text-decoration:underline; }
+  .mp-src.unconfirmed{ color:#8A5A00; font-weight:400; font-style:italic; }
+  .mp-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .mp-links a{ font-size:12px; font-weight:600; color:var(--teal); background:#EEF3F2; border:1px solid #C9DBD9; border-radius:5px; padding:3px 9px; text-decoration:none; }
+  .mp-verify{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; color:#8A5A00; background:#FCEFD8; border:1px solid #E8C77A; border-radius:10px; padding:1px 8px; margin-left:6px; }
+  .mp-status{ font-size:13px; color:var(--text-muted); font-style:italic; padding:10px 0; }
+  .mp-progress{ background:#F5F1E6; border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:10px 14px; font-size:13.5px; margin-bottom:16px; }
+  .mp-bigidea{ background:var(--navy); color:#fff; border-radius:8px; padding:16px 18px; margin-bottom:12px; border-bottom:4px solid var(--gold); }
+  .mp-bigidea .mp-kicker{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .mp-bigidea .mp-headline{ font-family:'Oswald', sans-serif; font-weight:700; font-size:22px; text-transform:uppercase; letter-spacing:0.3px; margin:0 0 6px; }
+  .mp-bigidea p{ margin:0; color:#E3E6EE; }
+  .mp-checklist{ margin:6px 0 0; padding-left:18px; font-size:13.5px; }
+  .mp-checklist li{ margin-bottom:4px; }
+  .mp-people label{ display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
+  .mp-people input{ width:auto; margin-top:4px; }
+  details.mp-more{ margin:4px 0 16px; border:1px solid var(--border); border-radius:8px; padding:8px 12px; background:#FCFBF7; }
+  details.mp-more summary{ cursor:pointer; font-weight:600; color:var(--navy); font-size:13px; }
+  details.mp-more[open] summary{ margin-bottom:10px; }
+  @media print{
+    body.mp-printing .topbar, body.mp-printing .shared-strip, body.mp-printing .wrap, body.mp-printing footer{ display:none !important; }
+    #mpPrintRoot .proposal-page{ padding:26px 34px; font-size:11.5px; line-height:1.45; }
+    #mpPrintRoot .prop-header{ margin:-26px -34px 16px; padding:18px 34px 14px; }
+    #mpPrintRoot .prop-title{ font-size:21px; }
+    #mpPrintRoot .prop-field-label{ margin:11px 0 3px; }
+    #mpPrintRoot .prop-card{ padding:8px 12px; margin-bottom:6px; }
+    #mpPrintRoot .mp-psrc{ font-size:9.5px; color:#6B6E75; }
+  }
 </style>
 </head>
 <body>
@@ -184,7 +227,7 @@
 <div class="topbar">
   <img id="maxMediaLogoImg" src="" alt="Max Media" style="max-height:36px; display:none; margin-right:12px; vertical-align:middle;">
   <h1 style="display:inline-block; vertical-align:middle;">Max Media Campaign Console</h1>
-  <div class="tag">Diagnose &rarr; Prescribe</div>
+  <div class="tag">Prep &rarr; Diagnose &rarr; Prescribe</div>
 </div>
 
 <div class="shared-strip">
@@ -243,13 +286,59 @@
 
 <div class="wrap">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('broadcast')">Broadcast</button>
+    <button class="tab-btn active" onclick="switchTab('prep')">Meeting Prep</button>
+    <button class="tab-btn" onclick="switchTab('broadcast')">Broadcast</button>
     <button class="tab-btn" onclick="switchTab('digital')">Digital</button>
     <button class="tab-btn" onclick="switchTab('recruitment')">Recruitment</button>
   </div>
 
+  <!-- ===================== MEETING PREP TAB ===================== -->
+  <div class="tab-panel active" id="panel-prep">
+    <div class="card">
+      <h2>Pre-Meeting Sweep</h2>
+      <div class="note-box" style="margin-bottom:16px;">
+        <strong>Type the business, get the prep.</strong> The AI searches the web for current offers, products, decision makers and competitors, then writes seed emails, copy ideas and custom promotion ideas from what it found. Every fact shows its source. Anything it can't confirm is listed as not found. Market and your details come from the Client Profile above.
+      </div>
+      <div class="field"><label>Business name</label><input type="text" id="mpName" placeholder="Business Name"></div>
+      <div class="field"><label>Address <span class="hint">City and state is enough if you don't have the street</span></label><input type="text" id="mpAddress" placeholder="e.g. 123 Main St, Virginia Beach, VA"></div>
+      <div class="field"><label>Website <span class="hint">Optional, but it makes the sweep much sharper</span></label><input type="text" id="mpWebsite" placeholder="businesswebsite.com"></div>
+
+      <details class="mp-more">
+        <summary>Optional: add what you already know</summary>
+        <div class="field"><label>Your personal connection <span class="hint">Only what is true. Leave blank if none; nothing will be invented.</span></label>
+          <textarea id="mpConnection" placeholder="e.g. I eat at their Oceanfront location every Friday."></textarea></div>
+        <div class="field"><label>Anything else you know <span class="hint">Ads you have seen, news, past conversations</span></label>
+          <textarea id="mpKnow" placeholder="e.g. Sponsors the local 5K. Almost no radio that I have heard."></textarea></div>
+        <div class="field" style="margin-bottom:0;"><label>Tone</label>
+          <select id="mpTone">
+            <option value="warm and conversational" selected>Warm and conversational</option>
+            <option value="polished and professional">Polished and professional</option>
+            <option value="playful and light">Playful and light</option>
+            <option value="direct and brief">Direct and brief</option>
+          </select></div>
+      </details>
+
+      <div class="field" id="mpCodeWrap" style="display:none;">
+        <label>Team access code <span class="hint">Ask your manager. You only enter this once on this computer.</span></label>
+        <input type="password" id="mpTeamCode" autocomplete="off" placeholder="Team code">
+      </div>
+
+      <button class="generate" id="mpGenAllBtn" onclick="mpRunAll()">Run Pre-Meeting Sweep</button>
+      <div class="data-note">A sweep takes about a minute. The AI only reports what it finds on pages it reads. Verify names and offers before you quote them in a meeting.</div>
+      <div style="margin-top:12px;"><button type="button" class="suggest-btn" onclick="mpSendToTabs()">Send basics to Broadcast / Digital</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Meeting Prep Brief</h2>
+      <div id="mpToolbar" style="display:none; margin-bottom:14px;">
+        <button type="button" class="suggest-btn" onclick="mpPrintBrief()">Print Brief (internal)</button>
+      </div>
+      <div id="mpOutput"><div class="empty-state">Enter a business name and click Run Pre-Meeting Sweep. You will get a business snapshot with sources, decision makers, real local competitors, seed emails and a cold-call opening, copy ideas, and custom promotion ideas.</div></div>
+    </div>
+  </div>
+
   <!-- ===================== BROADCAST TAB ===================== -->
-  <div class="tab-panel active" id="panel-broadcast">
+  <div class="tab-panel" id="panel-broadcast">
     <div class="card">
       <h2>Broadcast Diagnostic</h2>
       <div class="field">
@@ -7785,6 +7874,489 @@ if (MAX_MEDIA_LOGO_WHITE){
   logoImg.src = MAX_MEDIA_LOGO_WHITE;
   logoImg.style.display = 'inline-block';
 }
+
+</script>
+<script>
+/* ============================================================
+   PRE-MEETING SWEEP (Meeting Prep tab)
+   Stage 1: one web-search call researches the business and returns
+            sourced JSON (offers, products, decision makers, competitors).
+   Stage 2: three writing calls (no search) turn ONLY those findings, plus
+            anything the rep typed, into seed emails, copy ideas and
+            promotion ideas. Same /api/generate proxy as the other tabs.
+   ============================================================ */
+
+const mpState = { inputs:null, research:null, sources:[], sourceSet:new Set(), addressee:null,
+                  emails:null, copy:null, promos:null, ranAt:null, running:false };
+
+function mpEsc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function mpVal(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function mpArr(x){ return Array.isArray(x) ? x : []; }
+function mpUnq(s){ return String(s || '').replace(/^[“"]|[”"]$/g, ''); }
+
+/* ---------- Sources: only link what the search really returned ---------- */
+function mpNorm(u){
+  return String(u || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[#?].*$/, '').replace(/\/+$/, '');
+}
+function mpHost(u){ return mpNorm(u).split('/')[0]; }
+function mpSrc(url){
+  if (!url || !/^https?:\/\//i.test(String(url))) return '';
+  const n = mpNorm(url), site = mpState.inputs && mpState.inputs.website ? mpHost(mpState.inputs.website) : '';
+  const ok = mpState.sourceSet.has(n) || (site && mpHost(url) === site && mpState.sourceSet.size);
+  return ok
+    ? '<span class="mp-src"><a href="' + mpEsc(url) + '" target="_blank" rel="noopener">source</a></span>'
+    : '<span class="mp-src unconfirmed">(link not confirmed)</span>';
+}
+function mpSrcPrint(url){
+  if (!url) return '';
+  const n = mpNorm(url);
+  return mpState.sourceSet.has(n) ? ' <span class="mp-psrc">[' + mpEsc(mpHost(url)) + ']</span>' : '';
+}
+
+/* ---------- Inputs and shared prompt pieces ---------- */
+function mpGetInputs(){
+  const market = document.getElementById('sharedMarket').value;
+  const stations = (STATIONS_BY_MARKET[market] || []).map(s => s.name + (s.format ? ' (' + s.format + ')' : ''));
+  return {
+    name: mpVal('mpName'), address: mpVal('mpAddress'), website: mpVal('mpWebsite'),
+    connection: mpVal('mpConnection'), know: mpVal('mpKnow'),
+    tone: (document.getElementById('mpTone') || {value:'warm and conversational'}).value,
+    market: market, industry: document.getElementById('sharedIndustry').value, stations: stations,
+    repName: mpVal('sharedRepName'), repPhone: mpVal('sharedRepPhone'), repEmail: mpVal('sharedRepEmail')
+  };
+}
+
+const MP_RULES = "RULES:\n"
+  + "- Never invent facts. No made-up offers, prices, names, titles, quotes, statistics, awards, reviews, news or relationships. If it is not in the research or the rep's notes below, it does not go in.\n"
+  + "- Plain, warm, specific. Short sentences. No exclamation points. Do not use em dashes. Avoid jargon such as synergy, leverage or solutions.\n"
+  + "- The goal of first contact is a short conversation or appointment, never a sale.\n";
+
+function mpBrief(){
+  const r = mpState.research;
+  if (!r) return "No web research was available. Use only what the rep entered.";
+  return JSON.stringify(r).slice(0, 9000);
+}
+function mpRepNotes(i){
+  const noConn = !i.connection || /^(none|n\/a|na|no|nothing)\.?$/i.test(i.connection);
+  return "REP'S OWN NOTES:\n"
+    + "Personal connection (the ONLY connection that may be claimed): " + (noConn ? "NONE. Do not claim any relationship, history or fandom." : i.connection) + "\n"
+    + "Other things the rep knows: " + (i.know || "none") + "\n"
+    + "Tone: " + i.tone + "\n";
+}
+
+async function mpCall(prompt, maxTokens, search){
+  try{ return await mpCallOnce(prompt, maxTokens, search); }
+  catch(e){
+    if (e && e.status === 0){ return await mpCallOnce(prompt, Math.min(Math.round(maxTokens * 1.5), 8000), search); }
+    throw e;
+  }
+}
+async function mpCallOnce(prompt, maxTokens, search){
+  const headers = {"Content-Type":"application/json"};
+  const code = mpVal('mpTeamCode');
+  if (code){ headers["x-team-code"] = code; }
+  const body = { prompt: prompt, max_tokens: maxTokens };
+  if (search){ body.web_search = true; body.max_searches = 6; }
+  const response = await fetch("/api/generate", { method:"POST", headers: headers, body: JSON.stringify(body) });
+  if (!response.ok){
+    let msg = "Request failed (" + response.status + ")";
+    try{ const j = await response.json(); if (j && j.error) msg = j.error; }catch(e){}
+    const err = new Error(msg); err.status = response.status; throw err;
+  }
+  const data = await response.json();
+  const text = (data.content || []).map(b => b.text || "").join("\n").replace(/```json|```/g, "").trim();
+  const a = text.indexOf("{"), b = text.lastIndexOf("}");
+  let json;
+  try{ json = JSON.parse(a >= 0 && b > a ? text.slice(a, b + 1) : text); }
+  catch(e){ const err = new Error("The AI's answer could not be read (it may have been cut off)."); err.status = 0; throw err; }
+  return { json: json, sources: data.sources || [] };
+}
+
+/* ---------- Section scaffolding ---------- */
+const MP_SECTIONS = [
+  ['mpSecSnapshot', 'Business Snapshot'], ['mpSecPeople', 'Decision Makers'], ['mpSecComp', 'Competitors'],
+  ['mpSecEmails', 'Seed Emails & Cold Call'], ['mpSecCopy', 'Copy Ideas'], ['mpSecPromos', 'Custom Promotion Ideas']
+];
+function mpBuildSections(){
+  document.getElementById('mpOutput').innerHTML = '<div class="mp-progress" id="mpProgress"></div>'
+    + MP_SECTIONS.map(s => '<div class="mp-sec" id="' + s[0] + '"></div>').join('');
+}
+function mpProgress(msg){ const el = document.getElementById('mpProgress'); if (el) el.innerHTML = msg; }
+function mpShell(id, title, regen){
+  const sec = document.getElementById(id);
+  sec.innerHTML = '<div class="mp-sec-head"><h3>' + title + '</h3>'
+    + (regen ? '<button type="button" class="use-btn" style="margin-left:0;" onclick="' + regen + '()">Regenerate</button>' : '')
+    + '</div><div id="' + id + 'Body"></div>';
+  return document.getElementById(id + 'Body');
+}
+function mpLoading(id, title, regen, msg){ mpShell(id, title, regen).innerHTML = '<div class="mp-status">' + mpEsc(msg) + '</div>'; }
+function mpBody(id){ return document.getElementById(id + 'Body'); }
+function mpShowToolbar(){ const t = document.getElementById('mpToolbar'); if (t) t.style.display = 'block'; }
+
+function mpFriendlyError(e){
+  const m = (e && e.message) || String(e);
+  if (e && e.status === 401){
+    document.getElementById('mpCodeWrap').style.display = 'block';
+    return 'A team access code is needed. Enter it in the box on the left and run the sweep again.';
+  }
+  if (/web.?search/i.test(m)) return m + ' An Anthropic admin may need to turn on web search in the Anthropic Console.';
+  return m;
+}
+
+/* ---------- Stage 1: research (with web search) ---------- */
+async function mpResearch(i){
+  const prompt = "You are a research assistant for a Max Media sales rep preparing for a first meeting with a local business. Max Media owns radio stations and a digital marketing agency, but this research is about THE PROSPECT's business only.\n\n"
+    + "Use web search to research the business below. Check their own website first (if given), then their public business listings, social pages, local news and any ads they run. Confirm the pages you read are the SAME business as the name and address given. If a different business shares the name, ignore it.\n\n"
+    + "STRICT RULES:\n"
+    + "- Report only what you actually read on a page. Every item needs the exact page URL you read in source_url.\n"
+    + "- If you could not find something, leave its list empty and put it in not_found. Do not guess.\n"
+    + "- Decision makers: only people a page names with a role at THIS business. Never guess an email address or phone number; list contact details only if a page publishes them.\n"
+    + "- Competitors: only real businesses you found in search results that serve the same area and customers. Give the page URL where you found each.\n"
+    + "- Current offers: only offers visible now or clearly dated. Include dates or terms if shown.\n"
+    + "- Your final reply must be ONLY the JSON object below. Write nothing before or after it.\n\n"
+    + "BUSINESS: " + i.name + "\nADDRESS: " + (i.address || "not given") + "\nWEBSITE: " + (i.website || "not given") + "\nMARKET: " + i.market + "\nTODAY: " + new Date().toDateString() + "\n\n"
+    + "Respond with ONLY a raw JSON object (no markdown fences) in exactly this shape:\n"
+    + '{"verified_name": "", "category": "short label, e.g. Specialty coffee roaster", "same_business_check": "one sentence on whether the sources match the name and address, noting any doubt",'
+    + ' "overview": "2-3 sentences",'
+    + ' "products_services": [{"item": "", "detail": "", "source_url": ""}],'
+    + ' "current_offers": [{"offer": "", "detail": "", "dates_or_terms": "", "source_url": ""}],'
+    + ' "customers": "who they appear to serve", "brand_voice": "how they talk, in a few words",'
+    + ' "decision_makers": [{"name": "", "title": "", "note": "", "source_url": ""}],'
+    + ' "public_contact": {"phone": "", "email": "", "contact_page_url": "", "source_url": ""},'
+    + ' "recent_activity": [{"item": "", "source_url": ""}],'
+    + ' "current_marketing_seen": [{"channel": "", "detail": "", "source_url": ""}],'
+    + ' "competitors": [{"name": "", "why": "", "source_url": ""}],'
+    + ' "opportunities": ["3 specific gaps or audiences they appear to under-reach, grounded in what you found"],'
+    + ' "not_found": ["things you looked for but could not confirm"]}\n'
+    + "Aim for at most 5 products_services, 4 current_offers, 4 decision_makers, 5 competitors. Respond with ONLY the JSON object.";
+  return mpCall(prompt, 4500, true);
+}
+
+/* ---------- Rendering: research ---------- */
+function mpRenderResearch(){
+  const r = mpState.research; if (!r) return;
+  let h = '';
+  if (r.same_business_check){ h += '<div class="note-box" style="margin-bottom:12px;"><strong>Match check:</strong> ' + mpEsc(r.same_business_check) + '</div>'; }
+  h += '<div class="mp-card gold"><div class="mp-card-title">' + mpEsc(r.verified_name || mpState.inputs.name) + (r.category ? ' <span style="font-weight:400; color:var(--text-muted);">| ' + mpEsc(r.category) + '</span>' : '') + '</div>' + mpEsc(r.overview) + '</div>';
+  if (r.customers || r.brand_voice){
+    h += '<div class="mp-card"><div><strong>Who they serve:</strong> ' + mpEsc(r.customers) + '</div><div class="mp-meta"><strong>How they talk:</strong> ' + mpEsc(r.brand_voice) + '</div></div>';
+  }
+  const offers = mpArr(r.current_offers);
+  h += '<div class="mp-sub">Current offers</div>';
+  h += offers.length ? offers.map(o => '<div class="mp-card gold"><div class="mp-card-title">' + mpEsc(o.offer) + mpSrc(o.source_url) + '</div>' + mpEsc(o.detail)
+        + (o.dates_or_terms ? '<div class="mp-meta">' + mpEsc(o.dates_or_terms) + '</div>' : '') + '</div>').join('')
+      : '<div class="mp-status">No current offers found on the pages searched.</div>';
+  const prods = mpArr(r.products_services);
+  if (prods.length){
+    h += '<div class="mp-sub">Products and services</div>' + prods.map(p => '<div class="mp-card"><div class="mp-card-title">' + mpEsc(p.item) + mpSrc(p.source_url) + '</div>' + mpEsc(p.detail) + '</div>').join('');
+  }
+  const act = mpArr(r.recent_activity);
+  if (act.length){ h += '<div class="mp-sub">Recent activity and news</div><ul class="mp-checklist">' + act.map(a => '<li>' + mpEsc(a.item) + mpSrc(a.source_url) + '</li>').join('') + '</ul>'; }
+  const mk = mpArr(r.current_marketing_seen);
+  if (mk.length){ h += '<div class="mp-sub">Marketing they are running</div><ul class="mp-checklist">' + mk.map(a => '<li><strong>' + mpEsc(a.channel) + ':</strong> ' + mpEsc(a.detail) + mpSrc(a.source_url) + '</li>').join('') + '</ul>'; }
+  const nf = mpArr(r.not_found);
+  if (nf.length){ h += '<div class="mp-sub">Looked for, not found</div><ul class="mp-checklist">' + nf.map(x => '<li>' + mpEsc(x) + '</li>').join('') + '</ul>'; }
+  if (mpState.sources.length){
+    h += '<details class="mp-more" style="margin-top:14px;"><summary>All pages searched (' + mpState.sources.length + ')</summary><ul class="mp-checklist">'
+      + mpState.sources.map(s => '<li><a href="' + mpEsc(s.url) + '" target="_blank" rel="noopener">' + mpEsc(s.title || s.url) + '</a></li>').join('') + '</ul></details>';
+  }
+  h += '<div class="data-note">Researched ' + mpEsc(mpState.ranAt || '') + '. Offers and details can change, so confirm anything you plan to quote.</div>';
+  mpShell('mpSecSnapshot', 'Business Snapshot', 'mpRunAll').innerHTML = h;
+
+  /* people */
+  const people = mpArr(r.decision_makers), pc = r.public_contact || {};
+  let p = '';
+  if (people.length){
+    p += '<div class="mp-people">' + people.map((d, idx) =>
+      '<div class="mp-card"><label><input type="radio" name="mpAddressee" value="' + idx + '"' + (mpState.addressee === idx ? ' checked' : '') + ' onchange="mpPickAddressee(' + idx + ')">'
+      + '<span><span class="mp-card-title">' + mpEsc(d.name) + '</span>' + (d.title ? ', ' + mpEsc(d.title) : '') + mpSrc(d.source_url)
+      + (d.note ? '<div class="mp-meta">' + mpEsc(d.note) + '</div>' : '') + '</span></label></div>').join('')
+      + '<div class="mp-card"><label><input type="radio" name="mpAddressee" value="-1"' + (mpState.addressee === -1 ? ' checked' : '') + ' onchange="mpPickAddressee(-1)"><span>Address emails generically (decision maker unknown)</span></label></div></div>'
+      + '<div class="data-note">Pick who the seed emails are addressed to. Names come from public pages. Confirm the person still holds that role before you reach out.</div>';
+  } else {
+    p += '<div class="mp-status">No decision makers were named on the pages searched. Try LinkedIn or call the front desk to learn who handles marketing. The emails below use a generic greeting.</div>';
+  }
+  if (pc.phone || pc.email || pc.contact_page_url){
+    p += '<div class="mp-sub">Published contact details</div><div class="mp-card gold">'
+      + (pc.phone ? '<div><strong>Phone:</strong> ' + mpEsc(pc.phone) + '</div>' : '')
+      + (pc.email ? '<div><strong>Email:</strong> ' + mpEsc(pc.email) + '</div>' : '')
+      + (pc.contact_page_url && /^https?:\/\//i.test(pc.contact_page_url) ? '<div><a href="' + mpEsc(pc.contact_page_url) + '" target="_blank" rel="noopener">Contact page</a></div>' : '')
+      + mpSrc(pc.source_url) + '</div>';
+  }
+  mpShell('mpSecPeople', 'Decision Makers', null).innerHTML = p;
+
+  /* competitors */
+  const comps = mpArr(r.competitors);
+  let c = comps.length ? comps.map(x => '<div class="mp-card"><div class="mp-card-title">' + mpEsc(x.name) + mpSrc(x.source_url) + '</div>' + mpEsc(x.why)
+        + '<div class="mp-links"><a href="https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=' + encodeURIComponent(x.name) + '" target="_blank" rel="noopener">See their ads (Meta Ad Library)</a></div></div>').join('')
+      : '<div class="mp-status">No local competitors were confirmed from the search.</div>';
+  const opp = mpArr(r.opportunities);
+  if (opp.length){ c += '<div class="mp-sub">Open space the prospect could own</div><ul class="mp-checklist">' + opp.map(x => '<li>' + mpEsc(x) + '</li>').join('') + '</ul>'; }
+  mpShell('mpSecComp', 'Competitors', null).innerHTML = c;
+  mpShowToolbar();
+}
+
+function mpPickAddressee(idx){ mpState.addressee = idx; if (mpState.emails) mpRenderEmails(); }
+function mpAddresseeFirst(){
+  const r = mpState.research, idx = mpState.addressee;
+  if (r && idx != null && idx >= 0){
+    const d = mpArr(r.decision_makers)[idx];
+    if (d && d.name) return d.name.trim().split(/\s+/)[0];
+  }
+  return '';
+}
+function mpGreeting(){ const f = mpAddresseeFirst(); return 'Hi ' + (f || 'there') + ','; }
+function mpSignoffLines(){
+  const i = mpGetInputs();
+  const lines = [i.repName || '[Your name]', 'Max Media'];
+  const contact = [i.repPhone, i.repEmail].filter(Boolean).join(' | ');
+  if (contact) lines.push(contact);
+  return lines;
+}
+
+/* ---------- Stage 2a: emails ---------- */
+async function mpGenerateEmails(){
+  const i = mpState.inputs || mpGetInputs();
+  mpLoading('mpSecEmails', 'Seed Emails & Cold Call', 'mpGenerateEmails', 'Writing the first-touch options...');
+  const prompt = "You are a marketing strategist at Max Media writing first-touch outreach for a sales rep. The goal is to earn a short conversation. It is NOT to sell advertising.\n\n"
+    + MP_RULES + "- Never mention rates, budgets, ratings, impressions, schedules, packages, or the words advertising, media buy, partnership or solutions. The company name Max Media appears only in a signature or in the spoken call opening.\n\n"
+    + "RESEARCH ON THE PROSPECT (the only source of facts about them; each item came from a page the AI read):\n" + mpBrief() + "\n\n"
+    + mpRepNotes(i) + "\n"
+    + "Write THREE seed email options from different angles. Good angles: the rep's true personal connection (only if one is supplied), a specific thing from the research (a current offer, a recent event, a product detail), a question about a customer they may not be reaching, a local moment. Each email: subject under 8 words, curiosity-led, never a pitch; 70 to 100 words in at most five short paragraphs; do NOT include a greeting or signature; open with the true connection or the sharpest true observation from the research; name one idea in a short phrase; end with ONE low-pressure ask for a few minutes.\n"
+    + "Also write a cold-call opening (under 70 words, spoken language), one conversation question with an easy way out, a voicemail under 25 seconds, and a follow-up email under 45 words for three business days later.\n\n"
+    + "Respond with ONLY a raw JSON object (no markdown fences) in exactly this shape:\n"
+    + '{"emails": [{"angle": "", "subject": "", "paragraphs": ["", ""], "why_it_works": "one sentence for the rep, naming the research fact it uses"}],'
+    + ' "cold_call": {"opening": "", "question": ""}, "voicemail": "", "follow_up": {"subject": "", "body": ""}}\n'
+    + "Exactly three emails. Respond with ONLY the JSON object.";
+  try{ const out = await mpCall(prompt, 4000, false); mpState.emails = out.json; mpRenderEmails(); }
+  catch(e){ mpBody('mpSecEmails').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
+}
+function mpEmailPlain(e){
+  return 'Subject: ' + e.subject + '\n\n' + mpGreeting() + '\n\n' + mpArr(e.paragraphs).join('\n\n') + '\n\n' + mpSignoffLines().join('\n');
+}
+function mpRenderEmails(){
+  const r = mpState.emails; if (!r) return;
+  let h = '';
+  mpArr(r.emails).forEach(function(e, idx){
+    h += '<div class="mp-card"><div class="mp-sub" style="margin-top:0;">Option ' + (idx + 1) + ': ' + mpEsc(e.angle) + '</div>'
+      + '<div class="mp-email-subject">' + mpEsc(e.subject) + '</div><div class="mp-email-body"><p>' + mpEsc(mpGreeting()) + '</p>'
+      + mpArr(e.paragraphs).map(p => '<p>' + mpEsc(p) + '</p>').join('')
+      + '<p class="mp-email-sign">' + mpSignoffLines().map(mpEsc).join('<br>') + '</p></div>'
+      + '<div class="mp-meta"><strong>Why it works:</strong> ' + mpEsc(e.why_it_works) + '</div>'
+      + '<div style="margin-top:8px;"><button type="button" class="use-btn" style="margin-left:0;" onclick="mpCopyEmail(' + idx + ', this)">Copy email</button></div></div>';
+  });
+  if (r.cold_call){
+    h += '<div class="mp-sub">Cold-call opening</div><div class="mp-card gold"><div class="mp-quote">&ldquo;' + mpEsc(mpUnq(r.cold_call.opening)) + '&rdquo;</div>'
+      + '<div class="mp-meta"><strong>Then ask:</strong> <span class="mp-quote">&ldquo;' + mpEsc(mpUnq(r.cold_call.question)) + '&rdquo;</span></div></div>';
+  }
+  if (r.voicemail){ h += '<div class="mp-sub">Voicemail</div><div class="mp-card gold"><div class="mp-quote">&ldquo;' + mpEsc(mpUnq(r.voicemail)) + '&rdquo;</div></div>'; }
+  if (r.follow_up && r.follow_up.body){
+    h += '<div class="mp-sub">Follow-up (three business days later)</div><div class="mp-card gold"><div class="mp-email-subject">' + mpEsc(r.follow_up.subject) + '</div>'
+      + '<div class="mp-email-body"><p>' + mpEsc(mpGreeting()) + '</p><p>' + mpEsc(r.follow_up.body) + '</p><p class="mp-email-sign">' + mpSignoffLines().map(mpEsc).join('<br>') + '</p></div></div>';
+  }
+  h += '<div class="data-note">Check every line against what is true before you send.</div>';
+  mpBody('mpSecEmails').innerHTML = h;
+  mpShowToolbar();
+}
+function mpCopyText(text, btn){
+  const done = function(){ if (btn){ const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = old; }, 1400); } };
+  const fallback = function(){ const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); done(); }); } else { fallback(); done(); }
+}
+function mpCopyEmail(idx, btn){ const e = mpArr(mpState.emails && mpState.emails.emails)[idx]; if (e) mpCopyText(mpEmailPlain(e), btn); }
+
+/* ---------- Stage 2b: copy ideas ---------- */
+async function mpGenerateCopy(){
+  const i = mpState.inputs || mpGetInputs();
+  mpLoading('mpSecCopy', 'Copy Ideas', 'mpGenerateCopy', 'Finding the big idea and writing concept copy...');
+  const prompt = "You are a creative strategist at Max Media. Write concept copy a rep can show a prospect to prove we have been thinking about THEIR business. This is a conversation starter, not a finished campaign.\n\n"
+    + MP_RULES + "- No prices, discounts, guarantees or claims the research does not support. If you use one of their current offers, use it exactly as the research states it.\n"
+    + "- The big idea must come from the prospect's own brand, customers and community, not from our products.\n\n"
+    + "RESEARCH ON THE PROSPECT:\n" + mpBrief() + "\n\n" + mpRepNotes(i) + "\n"
+    + "Write: one big idea (headline in CAPITALS under 8 words, plus one or two sentences); five tagline options; three headline options; two :15 radio scripts (each 35 to 50 words, natural read-aloud, ending on the business name) with a short title; two social posts, each with a platform (Facebook, Instagram or similar).\n\n"
+    + "Respond with ONLY a raw JSON object (no markdown fences) in exactly this shape:\n"
+    + '{"big_idea": {"headline": "", "text": ""}, "taglines": ["", "", "", "", ""], "headlines": ["", "", ""],'
+    + ' "radio_copy": [{"title": "", "script": ""}], "social_posts": [{"platform": "", "post": ""}]}\n'
+    + "Respond with ONLY the JSON object.";
+  try{ const out = await mpCall(prompt, 4000, false); mpState.copy = out.json; mpRenderCopy(); }
+  catch(e){ mpBody('mpSecCopy').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
+}
+function mpRenderCopy(){
+  const r = mpState.copy; if (!r) return;
+  const b = r.big_idea || {};
+  let h = '<div class="mp-bigidea"><div class="mp-kicker">The big idea</div><div class="mp-headline">' + mpEsc(b.headline) + '</div><p>' + mpEsc(b.text) + '</p></div>';
+  h += '<div class="mp-sub">Tagline options</div><ul class="mp-checklist">' + mpArr(r.taglines).map(x => '<li>' + mpEsc(mpUnq(x)) + '</li>').join('') + '</ul>';
+  h += '<div class="mp-sub">Headline options</div><ul class="mp-checklist">' + mpArr(r.headlines).map(x => '<li>' + mpEsc(mpUnq(x)) + '</li>').join('') + '</ul>';
+  h += '<div class="mp-sub">:15 radio concepts</div>' + mpArr(r.radio_copy).map(x => '<div class="mp-card gold"><div class="mp-card-title">' + mpEsc(x.title) + '</div><div class="mp-quote">&ldquo;' + mpEsc(mpUnq(x.script)) + '&rdquo;</div></div>').join('');
+  h += '<div class="mp-sub">Social posts</div>' + mpArr(r.social_posts).map(x => '<div class="mp-card"><div class="mp-card-title">' + mpEsc(x.platform) + '</div>' + mpEsc(x.post) + '</div>').join('');
+  h += '<div class="data-note">Concept copy for discussion. Not final creative, and not approved by the prospect.</div>';
+  mpBody('mpSecCopy').innerHTML = h;
+  mpShowToolbar();
+}
+
+/* ---------- Stage 2c: promotions ---------- */
+async function mpGeneratePromos(){
+  const i = mpState.inputs || mpGetInputs();
+  mpLoading('mpSecPromos', 'Custom Promotion Ideas', 'mpGeneratePromos', 'Building promotion ideas around what they already do...');
+  const prompt = "You are a promotions strategist at Max Media. Create four custom promotion ideas for this prospect that a rep can float in a first meeting.\n\n"
+    + MP_RULES + "- No prices, rates or budgets. Do not promise results.\n"
+    + "- Every idea must tie to a specific fact in the research (an offer, a product, an event, a customer group) and say which one in why_it_fits.\n"
+    + "- Max Media assets that could bring an idea to life in " + i.market + ": radio stations (" + (i.stations.length ? i.stations.join("; ") : "local radio") + "), a full-service digital marketing agency, live event production, podcast studios, and social media marketing. Name channels only, never prices.\n"
+    + "- Today is " + new Date().toDateString() + ". Time each idea to a season or moment that is realistic for this business.\n\n"
+    + "RESEARCH ON THE PROSPECT:\n" + mpBrief() + "\n\n" + mpRepNotes(i) + "\n"
+    + "Respond with ONLY a raw JSON object (no markdown fences) in exactly this shape:\n"
+    + '{"promotions": [{"name": "", "concept": "two sentences", "why_it_fits": "the research fact it builds on", "how_max_media_could_run_it": "channels and mechanics, no prices", "best_timing": ""}]}\n'
+    + "Exactly four promotions. Respond with ONLY the JSON object.";
+  try{ const out = await mpCall(prompt, 4000, false); mpState.promos = out.json; mpRenderPromos(); }
+  catch(e){ mpBody('mpSecPromos').innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'; }
+}
+function mpRenderPromos(){
+  const r = mpState.promos; if (!r) return;
+  let h = mpArr(r.promotions).map((p, idx) => '<div class="mp-card gold"><div class="mp-card-title">0' + (idx + 1) + ' | ' + mpEsc(p.name) + '</div>' + mpEsc(p.concept)
+    + '<div class="mp-meta"><strong>Builds on:</strong> ' + mpEsc(p.why_it_fits) + '</div>'
+    + '<div class="mp-meta"><strong>How Max Media could run it:</strong> ' + mpEsc(p.how_max_media_could_run_it) + '</div>'
+    + '<div class="mp-meta"><strong>Best timing:</strong> ' + mpEsc(p.best_timing) + '</div></div>').join('');
+  h += '<div class="data-note">Internal ideas for the conversation. Nothing here has been priced or promised.</div>';
+  mpBody('mpSecPromos').innerHTML = h;
+  mpShowToolbar();
+}
+
+/* ---------- Orchestration ---------- */
+async function mpWrite(){
+  mpProgress('<strong>Step 2 of 2:</strong> writing emails, copy and promotion ideas from the research...');
+  await Promise.allSettled([mpGenerateEmails(), mpGenerateCopy(), mpGeneratePromos()]);
+  mpProgress('<strong>Done.</strong> Researched ' + mpEsc(mpState.ranAt || '') + '. Every offer and name below came from a page the AI read. Check them before you use them.');
+}
+
+async function mpRunAll(){
+  if (mpState.running) return;
+  const i = mpGetInputs();
+  if (!i.name){ alert('Enter the business name first.'); return; }
+  try{ if (mpVal('mpTeamCode')) localStorage.setItem('mpTeamCode', mpVal('mpTeamCode')); }catch(e){}
+  mpState.inputs = i; mpState.research = null; mpState.sources = []; mpState.sourceSet = new Set();
+  mpState.addressee = null; mpState.emails = mpState.copy = mpState.promos = null;
+  mpState.running = true;
+  const btn = document.getElementById('mpGenAllBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Running the sweep...';
+  mpBuildSections();
+  mpProgress('<strong>Step 1 of 2:</strong> searching the web for ' + mpEsc(i.name) + '. This usually takes 30 to 60 seconds.');
+  MP_SECTIONS.forEach(s => mpLoading(s[0], s[1], null, s[0] === 'mpSecSnapshot' ? 'Searching...' : 'Waiting for the research...'));
+  try{
+    const out = await mpResearch(i);
+    mpState.research = out.json;
+    mpState.sources = (out.sources || []).filter(s => s && s.url);
+    mpState.sourceSet = new Set(mpState.sources.map(s => mpNorm(s.url)));
+    mpState.ranAt = new Date().toLocaleString('en-US', {month:'long', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'});
+    const first = mpArr(mpState.research.decision_makers);
+    mpState.addressee = first.length ? 0 : -1;
+    mpRenderResearch();
+    await mpWrite();
+  }catch(e){
+    mpProgress('<strong>The web sweep did not finish.</strong>');
+    mpShell('mpSecSnapshot', 'Business Snapshot', null).innerHTML = '<div class="error-box">' + mpEsc(mpFriendlyError(e)) + '</div>'
+      + '<div style="margin-top:10px;"><button type="button" class="suggest-btn" onclick="mpWriteWithoutResearch()">Write from what I entered only</button></div>';
+  }
+  btn.disabled = false; btn.textContent = 'Run Pre-Meeting Sweep';
+  mpState.running = false;
+}
+
+async function mpWriteWithoutResearch(){
+  const i = mpGetInputs(); mpState.inputs = i; mpState.research = null; mpState.addressee = -1;
+  mpState.ranAt = new Date().toLocaleString('en-US', {month:'long', day:'numeric', year:'numeric'});
+  MP_SECTIONS.slice(3).forEach(s => mpLoading(s[0], s[1], null, 'Writing...'));
+  mpProgress('<strong>Writing from your notes only.</strong> No web research was used, so there are no sourced facts below.');
+  await Promise.allSettled([mpGenerateEmails(), mpGenerateCopy(), mpGeneratePromos()]);
+}
+
+function mpSendToTabs(){
+  const i = mpGetInputs(), r = mpState.research;
+  if (!i.name){ alert('Enter the business name first.'); return; }
+  const filled = [];
+  const put = function(id, value, label){ const el = document.getElementById(id); if (el && value && !el.value.trim()){ el.value = value; filled.push(label); } };
+  put('bClientName', i.name, 'client name'); put('dClientName', i.name, 'client name');
+  if (r){
+    put('bCategory', r.category, 'product / service'); put('dCategory', r.category, 'product / service');
+    put('bCompetitors', mpArr(r.competitors).map(c => c.name).filter(Boolean).join(', '), 'competitors');
+  }
+  const uniq = Array.from(new Set(filled));
+  alert(uniq.length ? ('Filled in on the Broadcast and Digital tabs: ' + uniq.join(', ') + '. Anything you had already typed was left alone.')
+                    : 'Nothing to fill in. Those fields already have entries or there was nothing to send.');
+}
+
+/* ---------- Print: internal brief ---------- */
+function mpPrintHeader(kicker, title, subtitle){
+  return '<div class="prop-header">' + (MAX_MEDIA_LOGO_WHITE ? '<img src="' + MAX_MEDIA_LOGO_WHITE + '" alt="Max Media" style="max-height:34px; margin-bottom:12px;">' : '')
+    + '<div class="prop-kicker">' + mpEsc(kicker) + '</div><h1 class="prop-title">' + mpEsc(title) + '</h1>' + (subtitle ? '<div class="prop-subtitle">' + mpEsc(subtitle) + '</div>' : '') + '</div>';
+}
+function mpPrintFooter(){
+  const i = mpGetInputs();
+  return '<div style="margin-top:22px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted);">'
+    + '<span>' + mpEsc([i.repName, 'Max Media'].filter(Boolean).join(' | ')) + '</span><span>INTERNAL | NOT FOR DISTRIBUTION</span></div>';
+}
+function mpPField(label, html){ return html ? ('<div class="prop-field-label">' + mpEsc(label) + '</div><div class="prop-field-value">' + html + '</div>') : ''; }
+function mpList(items){ return items.length ? '<ul style="margin:4px 0 0; padding-left:18px;">' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>' : ''; }
+
+function mpPrintBrief(){
+  const i = mpState.inputs || mpGetInputs(), r = mpState.research, e = mpState.emails, c = mpState.copy, p = mpState.promos;
+  if (!r && !e && !c && !p){ alert('Run the sweep first.'); return; }
+  const sub = [r && r.verified_name || i.name, i.address].filter(Boolean).join(' | ');
+  let html = '<div id="mpPrintRoot">';
+
+  html += '<div class="proposal-page">' + mpPrintHeader('Pre-meeting brief | internal', 'Business snapshot', sub);
+  if (r){
+    html += mpPField('Overview', mpEsc(r.overview) + (r.category ? ' <em>(' + mpEsc(r.category) + ')</em>' : ''));
+    html += mpPField('Who they serve', mpEsc(r.customers));
+    html += mpPField('Current offers', mpList(mpArr(r.current_offers).map(o => '<strong>' + mpEsc(o.offer) + '</strong>' + (o.detail ? ': ' + mpEsc(o.detail) : '') + (o.dates_or_terms ? ' (' + mpEsc(o.dates_or_terms) + ')' : '') + mpSrcPrint(o.source_url))) || 'None found on the pages searched.');
+    html += mpPField('Products and services', mpList(mpArr(r.products_services).map(o => '<strong>' + mpEsc(o.item) + '</strong>' + (o.detail ? ': ' + mpEsc(o.detail) : '') + mpSrcPrint(o.source_url))));
+    html += mpPField('Decision makers', mpList(mpArr(r.decision_makers).map(d => '<strong>' + mpEsc(d.name) + '</strong>' + (d.title ? ', ' + mpEsc(d.title) : '') + mpSrcPrint(d.source_url))) || 'None named on the pages searched.');
+    html += mpPField('Competitors', mpList(mpArr(r.competitors).map(d => '<strong>' + mpEsc(d.name) + '</strong>: ' + mpEsc(d.why) + mpSrcPrint(d.source_url))));
+    html += mpPField('Open space', mpList(mpArr(r.opportunities).map(mpEsc)));
+    html += mpPField('Looked for, not found', mpList(mpArr(r.not_found).map(mpEsc)));
+  } else { html += mpPField('Research', 'No web research was used for this brief.'); }
+  html += mpPField('Personal connection', mpEsc(i.connection || 'None supplied'));
+  html += '<div style="font-size:10px; color:var(--text-muted); margin-top:10px;">Researched ' + mpEsc(mpState.ranAt || '') + '. Bracketed names are the pages each fact came from. Verify before quoting.</div>';
+  html += mpPrintFooter() + '</div>';
+
+  if (e){
+    html += '<div class="proposal-page">' + mpPrintHeader('First contact | internal', 'Earn the conversation', sub);
+    mpArr(e.emails).slice(0, 3).forEach(function(m, idx){
+      html += '<div class="prop-field-label">Seed email ' + (idx + 1) + ': ' + mpEsc(m.angle) + '</div><div class="prop-field-value"><strong>' + mpEsc(m.subject) + '</strong><br>'
+        + mpEsc(mpGreeting()) + mpArr(m.paragraphs).map(x => '<div style="margin:4px 0;">' + mpEsc(x) + '</div>').join('')
+        + '<span style="color:var(--text-muted);">' + mpSignoffLines().map(mpEsc).join('<br>') + '</span></div>';
+    });
+    if (e.cold_call){ html += mpPField('Cold-call opening', '&ldquo;' + mpEsc(mpUnq(e.cold_call.opening)) + '&rdquo;<br><em>Then ask:</em> &ldquo;' + mpEsc(mpUnq(e.cold_call.question)) + '&rdquo;'); }
+    html += mpPField('Voicemail', e.voicemail ? '&ldquo;' + mpEsc(mpUnq(e.voicemail)) + '&rdquo;' : '');
+    html += mpPrintFooter() + '</div>';
+  }
+  if (c || p){
+    html += '<div class="proposal-page">' + mpPrintHeader('Creative and promotions | internal', (c && c.big_idea && c.big_idea.headline) || 'Ideas for the meeting', sub);
+    if (c){
+      html += mpPField('The big idea', mpEsc((c.big_idea || {}).text));
+      html += mpPField('Taglines', mpList(mpArr(c.taglines).map(x => mpEsc(mpUnq(x)))));
+      html += mpPField('Radio concepts', mpArr(c.radio_copy).map(x => '<div style="margin:4px 0;"><strong>' + mpEsc(x.title) + ':</strong> ' + mpEsc(mpUnq(x.script)) + '</div>').join(''));
+    }
+    if (p){
+      html += '<div class="prop-field-label">Custom promotion ideas</div>' + mpArr(p.promotions).map((x, idx) =>
+        '<div class="prop-card gold"><div class="prop-card-title">0' + (idx + 1) + ' | ' + mpEsc(x.name) + '</div>' + mpEsc(x.concept)
+        + '<br><em>Builds on:</em> ' + mpEsc(x.why_it_fits) + '<br><em>How Max Media could run it:</em> ' + mpEsc(x.how_max_media_could_run_it) + '<br><em>Timing:</em> ' + mpEsc(x.best_timing) + '</div>').join('');
+    }
+    html += mpPrintFooter() + '</div>';
+  }
+  html += '</div>';
+  document.getElementById('printArea').innerHTML = html;
+  document.body.classList.add('mp-printing');
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('mp-printing'); }, {once:true});
+  window.print();
+}
+
+/* Remember the team code on this computer, if the browser allows it. */
+try{ const saved = localStorage.getItem('mpTeamCode'); if (saved){ document.getElementById('mpTeamCode').value = saved; } }catch(e){}
+['sharedRepName','sharedRepPhone','sharedRepEmail'].forEach(function(id){
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', function(){ if (mpState.emails) mpRenderEmails(); });
+});
 
 </script>
 
